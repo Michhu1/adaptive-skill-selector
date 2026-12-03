@@ -1,0 +1,75 @@
+{
+  "vault_target": "~/skills-vault",
+  "mcp_vault_path": "~/mcp-vault.json",
+  "whitelist_global_skills": [
+    "adaptive-skill-selector"
+  ],
+  "whitelist_global_mcp": [
+    "sequential-thinking",
+    "memory",
+    "context7",
+    "github",
+    "filesystem"
+  ],
+  "categories": [
+    "ai-agents-llm",
+    "automation-workflows",
+    "coding-backend",
+    "coding-frontend",
+    "database-data",
+    "infra-remote-devops",
+    "security-auth",
+    "testing-qa",
+    "architecture-diagrams",
+    "media-video-audio",
+    "business-marketing",
+    "lifestyle-other"
+  ],
+  "local_vaults": [
+    "~/skills-vault",
+    "~/.claude/skills-archive",
+    "~/.claude/plugins"
+  ],
+  "github_repos": [
+    {
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "skills_path": "skills",
+      "enabled": false,
+      "note": "Public example - set enabled to true to index via gh CLI / GitHub API"
+    },
+    {
+      "repo": "your-org/private-skills-vault",
+      "branch": "main",
+      "skills_path": "",
+      "enabled": false,
+      "note": "Private repository - requires a logged-in gh CLI (gh auth login)"
+    }
+  ],
+  "source_priority": [
+    "skills-vault",
+    "skills-archive",
+    "plugins",
+    "github"
+  ],
+  "cache_ttl_hours": 24,
+  "max_results": 10,
+  "min_quality_score": 0.0,
+  "briefing_top": 25,
+  "briefing_min_score": 0.22,
+  "briefing_min_quality": 4.0,
+  "exclude_dirs": [
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".cache",
+    "tests",
+    "test",
+    "fixtures",
+    "templates",
+    "examples",
+    "__tests__"
+  ]
+}

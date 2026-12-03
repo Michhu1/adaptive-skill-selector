@@ -1,0 +1,10 @@
+[
+  {"query": "FastAPI API with PostgreSQL and Playwright tests", "terms": ["fastapi", "postgres", "playwright", "pytest", "sqlalchemy", "e2e"]},
+  {"query": "n8n workflow with a webhook and an AI agent", "terms": ["n8n", "webhook", "langchain", "ai agent", "agentic"]},
+  {"query": "Next.js frontend with Tailwind and WCAG accessibility", "terms": ["next.js", "nextjs", "tailwind", "wcag", "accessibility", "a11y"]},
+  {"query": "Docker compose and deployment to a VPS with monitoring", "terms": ["docker", "compose", "vps", "prometheus", "grafana", "monitoring", "nginx"]},
+  {"query": "Security review: OAuth, JWT and secrets", "terms": ["oauth", "jwt", "secret", "owasp", "authentication"]},
+  {"query": "Video editing with subtitles in ffmpeg", "terms": ["ffmpeg", "video", "subtitle"]},
+  {"query": "API w FastAPI z PostgreSQL i testami Playwright", "terms": ["fastapi", "postgres", "playwright", "pytest", "sqlalchemy", "e2e"], "lang": "pl"},
+  {"query": "Przegląd bezpieczeństwa: OAuth, JWT i sekrety", "terms": ["oauth", "jwt", "secret", "owasp", "authentication"], "lang": "pl"}
+]

@@ -1,0 +1,6 @@
+.cache/
+__pycache__/
+*.pyc
+.adaptive.lock
+.tmp_swap_backup_*
+.mcp.json
