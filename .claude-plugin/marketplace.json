@@ -1,0 +1,21 @@
+{
+  "name": "adaptive-skill-selector",
+  "description": "Skill finder for large Claude Code skill libraries.",
+  "owner": {
+    "name": "Michhu1",
+    "url": "https://github.com/Michhu1"
+  },
+  "plugins": [
+    {
+      "name": "adaptive-skill-selector",
+      "description": "Finds the 1-3 skills and MCP servers that fit the task in a large Claude Code skill library. One read-only call, ~1 s, zero dependencies.",
+      "source": "./",
+      "version": "1.0.0",
+      "author": {
+        "name": "Michhu1",
+        "url": "https://github.com/Michhu1"
+      },
+      "keywords": ["claude-code", "skills", "agent-skills", "skill-search", "mcp", "bm25"]
+    }
+  ]
+}

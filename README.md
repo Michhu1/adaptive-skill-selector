@@ -3,6 +3,13 @@
 **Your agent has 500 skills installed and sees almost none of them.**
 This Claude Code skill finds the 1–3 that fit the task — in one read-only call, in about a second.
 
+```sh
+claude plugin marketplace add Michhu1/adaptive-skill-selector
+claude plugin install adaptive-skill-selector@adaptive-skill-selector
+```
+
+[Install](#install) · [What it does](#what-it-does) · [Benchmark](#benchmark) · [Commands](#beyond-find) · [FAQ](#faq)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-dark.png">
   <img alt="Benchmark: precision@10 0.35 → 0.54, irrelevant entries 87 → 36, ~500 tokens per call" src="assets/benchmark-light.png">
@@ -20,7 +27,7 @@ with little or no description. So the agent either:
 ## What it does
 
 ```text
-$ python3 scripts/index_and_match.py "FastAPI API with PostgreSQL and Playwright tests"
+$ python3 skills/adaptive-skill-selector/scripts/index_and_match.py "FastAPI API with PostgreSQL and Playwright tests"
 
 find: "FastAPI API with PostgreSQL and Playwright tests" | testing-qa, coding-backend, database-data | 492 skills | 1.04 s
 READY — invoke with the Skill tool (name as below):
@@ -43,24 +50,88 @@ MCP:
 - **Tells the agent how to use each hit:** exact `plugin:skill` name for the Skill tool if it's already
   loaded, a `SKILL.md` path if it isn't, `ToolSearch` hint for MCP servers.
 - **Says "nothing fits" when nothing fits** instead of padding the list with loose matches.
-- **No dependencies.** Python 3.9+ standard library. The index is cached and refreshes when a `SKILL.md` changes.
+- **No dependencies.** Python 3.9+ standard library. The index is built once (~15 s for 500 skills), cached, and refreshed only for `SKILL.md` files that changed.
 
 ## Install
 
-```bash
-git clone https://github.com/<you>/adaptive-skill-selector ~/.claude/skills/adaptive-skill-selector
+Needs Python 3.9+ (standard library only). Pick one way:
+
+<details open id="install-plugin"><summary><b>Claude Code plugin</b> (recommended)</summary>
+
+In a terminal:
+
+```sh
+claude plugin marketplace add Michhu1/adaptive-skill-selector
+claude plugin install adaptive-skill-selector@adaptive-skill-selector
 ```
 
-Start a new Claude Code session. That's it — the skill's description tells Claude when to call it
-(big skill library, new project or phase, unsure whether a skill exists).
+Or inside a Claude Code session:
 
-Try it by hand:
-
-```bash
-python3 ~/.claude/skills/adaptive-skill-selector/scripts/index_and_match.py "docker compose deploy on a VPS"
+```text
+/plugin marketplace add Michhu1/adaptive-skill-selector
+/plugin install adaptive-skill-selector@adaptive-skill-selector
 ```
 
-(Windows: `py -3 %USERPROFILE%\.claude\skills\adaptive-skill-selector\scripts\index_and_match.py "..."`)
+```sh
+# update
+claude plugin marketplace update adaptive-skill-selector
+claude plugin update adaptive-skill-selector@adaptive-skill-selector
+# check
+claude plugin list
+# remove
+claude plugin uninstall adaptive-skill-selector@adaptive-skill-selector
+claude plugin marketplace remove adaptive-skill-selector
+```
+
+The skill shows up as `adaptive-skill-selector:adaptive-skill-selector`.
+
+</details>
+<details id="install-manual"><summary><b>Manual — macOS / Linux</b></summary>
+
+```sh
+git clone https://github.com/Michhu1/adaptive-skill-selector /tmp/adaptive-skill-selector
+cp -r /tmp/adaptive-skill-selector/skills/adaptive-skill-selector ~/.claude/skills/
+```
+
+```sh
+# update: run the two lines above again (after: rm -rf /tmp/adaptive-skill-selector)
+# check
+ls ~/.claude/skills/adaptive-skill-selector/SKILL.md
+# remove
+rm -rf ~/.claude/skills/adaptive-skill-selector
+```
+
+</details>
+<details id="install-windows"><summary><b>Manual — Windows (PowerShell)</b></summary>
+
+```powershell
+git clone https://github.com/Michhu1/adaptive-skill-selector "$env:TEMP\adaptive-skill-selector"
+Copy-Item -Recurse "$env:TEMP\adaptive-skill-selector\skills\adaptive-skill-selector" "$HOME\.claude\skills\"
+```
+
+```powershell
+# check
+Test-Path "$HOME\.claude\skills\adaptive-skill-selector\SKILL.md"
+# remove
+Remove-Item -Recurse -Force "$HOME\.claude\skills\adaptive-skill-selector"
+```
+
+Python on Windows is usually `py -3`; the skill tells Claude to use it.
+
+</details>
+<details id="install-project"><summary><b>One project only</b></summary>
+
+Copy `skills/adaptive-skill-selector` into the project's `.claude/skills/` and commit it — everyone who opens
+the project in Claude Code gets it.
+
+</details>
+
+Then start a new Claude Code session. Nothing else to configure — the skill's description tells Claude when
+to call it (big skill library, new project or phase, unsure whether a skill exists). To try it yourself, ask:
+
+```text
+Which of my skills fit "docker compose deploy on a VPS with monitoring"?
+```
 
 ## Benchmark
 
